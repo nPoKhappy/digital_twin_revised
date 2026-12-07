@@ -18,8 +18,21 @@ from scripts.prediction.validate_hyperparameters import sha, write_json
 
 ROOT=Path(__file__).resolve().parents[2]
 OUT=ROOT/'results/visualization/retrain_lhs10_23_63_models_validation_nogain42_baseline_rawsplit'
-OLD=ROOT/'results/visualization/retrain_lhs10_23_63_models_validation_nogain42_baseline'
+METADATA_SNAPSHOT=OUT/'reference_metadata'
 KEYS=['partition','case','target','evaluation']
+
+
+def load_parameter_metadata():
+    """Read the preserved original metadata and verify its recorded digest.
+
+    These are byte-for-byte copies of the metadata and provenance used for the
+    original rawsplit report; no previous experiment directory is required.
+    """
+    meta_path=METADATA_SNAPSHOT/'model_parameter_metadata.csv'
+    source_prov=json.loads((METADATA_SNAPSHOT/'source_provenance.json').read_text(encoding='utf8'))
+    if sha(meta_path)!=source_prov['outputs_sha256'][meta_path.name]:
+        raise ValueError('Parameter labels mismatch')
+    return meta_path, pd.read_csv(meta_path)
 
 
 def main():
@@ -35,10 +48,7 @@ def main():
     dependency=json.loads((OUT/'dependency_snapshot.json').read_text(encoding='utf8'))
     if sha(ROOT/dependency['path'])!=dependency['sha256']:
         raise ValueError('Imported teacher/loader dependency changed during validation')
-    meta_path=OLD/'model_parameter_metadata.csv'
-    old_prov=json.loads((OLD/'provenance.json').read_text(encoding='utf8'))
-    if sha(meta_path)!=old_prov['outputs_sha256'][meta_path.name]: raise ValueError('Parameter labels mismatch')
-    meta=pd.read_csv(meta_path)
+    meta_path,meta=load_parameter_metadata()
     jobs=protocol['jobs']
     if len(meta)!=21 or set(meta.model)!={j['alias'] for j in jobs}: raise ValueError('Wrong model metadata')
     for job in jobs:
@@ -128,7 +138,8 @@ def main():
     names += [str(p.relative_to(OUT)).replace('\\','/') for d in (fig,jtice) for p in sorted(d.rglob('*')) if p.is_file()]
     audit_script=ROOT/'scripts/analysis/audit_rawsplit_validation.py'
     worker_script=ROOT/'scripts/prediction/validate_rawsplit_seed_worker.py'
-    provenance={'sources_sha256':{str((OUT/'run_protocol.json').relative_to(ROOT)):sha(OUT/'run_protocol.json'),str((OUT/'evaluation_validation.json').relative_to(ROOT)):sha(OUT/'evaluation_validation.json'),str((OUT/'dependency_snapshot.json').relative_to(ROOT)):sha(OUT/'dependency_snapshot.json'),dependency['path']:dependency['sha256'],str(meta_path.relative_to(ROOT)):sha(meta_path),str(Path(__file__).resolve().relative_to(ROOT)):sha(Path(__file__).resolve()),str(audit_script.relative_to(ROOT)):sha(audit_script),str(worker_script.relative_to(ROOT)):sha(worker_script)},'outputs_sha256':{name:sha(OUT/name) for name in names},'plot_bounds':bounds,'baseline':'new rawsplit No-Gain seed42','model_count':63}
+    source_prov=METADATA_SNAPSHOT/'source_provenance.json'
+    provenance={'sources_sha256':{str((OUT/'run_protocol.json').relative_to(ROOT)):sha(OUT/'run_protocol.json'),str((OUT/'evaluation_validation.json').relative_to(ROOT)):sha(OUT/'evaluation_validation.json'),str((OUT/'dependency_snapshot.json').relative_to(ROOT)):sha(OUT/'dependency_snapshot.json'),dependency['path']:dependency['sha256'],str(meta_path.relative_to(ROOT)):sha(meta_path),str(source_prov.relative_to(ROOT)):sha(source_prov),str(Path(__file__).resolve().relative_to(ROOT)):sha(Path(__file__).resolve()),str(audit_script.relative_to(ROOT)):sha(audit_script),str(worker_script.relative_to(ROOT)):sha(worker_script)},'outputs_sha256':{name:sha(OUT/name) for name in names},'plot_bounds':bounds,'baseline':'new rawsplit No-Gain seed42','model_count':63}
     write_json(OUT/'provenance.json',provenance)
     print(f'Completed validation report: {OUT}',flush=True)
 

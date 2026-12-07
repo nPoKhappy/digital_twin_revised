@@ -4,13 +4,15 @@ from __future__ import annotations
 from collections import Counter
 import hashlib
 import json
+import subprocess
 from pathlib import Path
 
 import yaml
 
 
 ROOT = Path(__file__).resolve().parents[2]
-OLD = ROOT / 'configs/pgin/retrain_lhs10_23'
+OLD = 'configs/pgin/retrain_lhs10_23'
+SOURCE_COMMIT = 'b2d3876ec61a1a866d334ead742e9f9e060333d8'
 NEW = ROOT / 'configs/pgin/retrain_lhs10_23_full_80_10_10'
 EXPERIMENT = 'lhs10_23_full_80_10_10'
 SEEDS = (42, 43, 44)
@@ -28,9 +30,17 @@ def sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def read_historical(path: str) -> bytes:
+    """Read the original templates without depending on old worktree files."""
+    return subprocess.run(
+        ['git', 'show', f'{SOURCE_COMMIT}:{path}'], cwd=ROOT,
+        stdout=subprocess.PIPE, check=True,
+    ).stdout
+
+
 def prepare() -> None:
-    original = json.loads((OLD / 'config_manifest.json').read_text(encoding='utf-8'))
-    expanded = json.loads((OLD / 'config_manifest_dg_expanded.json').read_text(encoding='utf-8'))
+    original = json.loads(read_historical(f'{OLD}/config_manifest.json'))
+    expanded = json.loads(read_historical(f'{OLD}/config_manifest_dg_expanded.json'))
     selected = [j for j in original if j['family'] != 'difficult_gradnorm' or j['alias'] == 'dg_ratio0p015'] + expanded
     expected = {(seed, family): count for seed in SEEDS for family, count in FAMILIES.items()}
     if len(selected) != 63 or Counter((j['seed'], j['family']) for j in selected) != expected:
@@ -38,8 +48,8 @@ def prepare() -> None:
     prepared = []
     for job in selected:
         seed = job['seed']
-        source = ROOT / job['config']
-        source_bytes = source.read_bytes()
+        source = job['config']
+        source_bytes = read_historical(source)
         source_hash = sha(source_bytes)
         if source_hash.lower() != job['config_sha256'].lower():
             raise ValueError(f'Source config does not match manifest: {source}')

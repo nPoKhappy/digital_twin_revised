@@ -26,6 +26,10 @@ def sha256(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+@unittest.skipUnless(
+    MANIFEST.is_file() and EXPANDED_MANIFEST.is_file(),
+    'Legacy retrain configuration manifests were removed after raw-split migration',
+)
 class RetrainConfigTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -130,6 +134,10 @@ class RetrainConfigTests(unittest.TestCase):
 
 
 class DgCapsRetrainingTests(unittest.TestCase):
+    @unittest.skipUnless(
+        MANIFEST.is_file() and EXPANDED_MANIFEST.is_file(),
+        'Legacy retrain configuration manifests were removed after raw-split migration',
+    )
     def test_groups_and_caps_keep_all_fifteen_experiments(self):
         real_root = Path(runner.__file__).resolve().parents[2]
         with patch.object(runner, 'ROOT', real_root):
