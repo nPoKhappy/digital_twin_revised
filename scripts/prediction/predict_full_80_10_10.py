@@ -80,6 +80,9 @@ def main() -> None:
     args = parser.parse_args()
     os.chdir(ROOT)
     config = resolve_completed(args.seed, args.alias)
+    # This entry point saves figures without opening a window.  Some Python
+    # installs have a Matplotlib Tk backend but no usable Tcl runtime.
+    os.environ.setdefault('MPLBACKEND', 'Agg')
     from scripts.prediction import predict
     predict.main(str(config))
 
