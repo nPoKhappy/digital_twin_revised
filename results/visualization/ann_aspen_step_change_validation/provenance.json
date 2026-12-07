@@ -1,0 +1,60 @@
+{
+  "evaluation_source_sha256": {
+    "results/evaluation/ann_retrain_lhs10_23_large_step_validation/gain_comparisons.csv": "3cee791d94e382b6759f6a7bdb29b406019db81458dcaac46fc81311ea1daa38",
+    "results/evaluation/ann_retrain_lhs10_23_large_step_validation/pair_status.csv": "94f9512931f4f36baadbb1deecc0fa14be5fe19f480ee4dc6a8eaf7dc6a46f52",
+    "results/evaluation/ann_retrain_lhs10_23_large_step_validation/evaluation_protocol.json": "8fccf1bc5f72ac4260a1be86ef4210a97c7f86d7e44190ecf570b53cd3ed3e86",
+    "results/evaluation/ann_retrain_lhs10_23_large_step_validation/coverage_by_stratum.csv": "01d0d3c6bcbd2f6a7d45d3bde15a3f90c308fa1cc281e1cc408cfafd722b614a"
+  },
+  "protected_recorded_and_current": {
+    "data/Claus_steady_state/lhs_step_change_valid.xlsx": {
+      "recorded_sha256": "3b6929623a9e9ae72f96ed4d7e29e291e00c9c19d56d916c77225ab37eb59e49",
+      "current_sha256": "3b6929623a9e9ae72f96ed4d7e29e291e00c9c19d56d916c77225ab37eb59e49"
+    },
+    "data/sampling/ann_gain_validation_5000_large_step_20261109_043637_912963_UTC/aspen_inputs.csv": {
+      "recorded_sha256": "0594d78f1b907c32b821e94701ad97d6e55216c5b566b128f11367d5d4dd14b9",
+      "current_sha256": "0594d78f1b907c32b821e94701ad97d6e55216c5b566b128f11367d5d4dd14b9"
+    },
+    "data/sampling/ann_gain_validation_5000_large_step_20261109_043637_912963_UTC/row_manifest.csv": {
+      "recorded_sha256": "8fde4e77c81d0e3babc6529f0679abf40f9a6d360e166dd40be5adce82d4db2a",
+      "current_sha256": "8fde4e77c81d0e3babc6529f0679abf40f9a6d360e166dd40be5adce82d4db2a"
+    },
+    "data/sampling/ann_gain_validation_5000_large_step_20261109_043637_912963_UTC/generation_report.json": {
+      "recorded_sha256": "07d18213380ee19ac87273ff7db0e0df6d42ae3df61d2c287cb344a30943d104",
+      "current_sha256": "07d18213380ee19ac87273ff7db0e0df6d42ae3df61d2c287cb344a30943d104"
+    },
+    "saved_models/Tabular_MLP_5in_2out_QV.pth": {
+      "recorded_sha256": "5ccef7ed9f66efede64edfb6ea4ce6fea5e482245b6f714f2b32f181ee177e52",
+      "current_sha256": "5ccef7ed9f66efede64edfb6ea4ce6fea5e482245b6f714f2b32f181ee177e52"
+    },
+    "results/steady_state/Tabular_MLP_New/zscore_mean.csv": {
+      "recorded_sha256": "28c84eb6b3d3cdc9c3847b2e730ad1e312cc3f320c2a158e8c3c518885e04e41",
+      "current_sha256": "28c84eb6b3d3cdc9c3847b2e730ad1e312cc3f320c2a158e8c3c518885e04e41"
+    },
+    "results/steady_state/Tabular_MLP_New/zscore_std.csv": {
+      "recorded_sha256": "61ca90e99deb091ff1c559dcfe3dc880f4740ff7cadc0f9c396be17c643ac7c0",
+      "current_sha256": "61ca90e99deb091ff1c559dcfe3dc880f4740ff7cadc0f9c396be17c643ac7c0"
+    },
+    "scripts/evaluation/validate_ann_aspen_steps.py": {
+      "recorded_sha256": "7c7ce5e0eef1e8d8aced46ec6fe65994d40604d153f579bc61eb8c74bc89b27b",
+      "current_sha256": "7c7ce5e0eef1e8d8aced46ec6fe65994d40604d153f579bc61eb8c74bc89b27b"
+    },
+    "scripts/evaluation/evaluate_gain_in_out_distribution.py": {
+      "recorded_sha256": "17a29135812a15e4dbdee0d1db49b82581059472aa63404f572b7427f72d4c0f",
+      "current_sha256": "17a29135812a15e4dbdee0d1db49b82581059472aa63404f572b7427f72d4c0f"
+    },
+    "scripts/training/train_pgin_stepwise_gain.py": {
+      "recorded_sha256": "8e51d74934bf27ec6ae9f40e0d11fd0bff9bc591ea14039ffdda15cbe3af0a04",
+      "current_sha256": "8e51d74934bf27ec6ae9f40e0d11fd0bff9bc591ea14039ffdda15cbe3af0a04"
+    }
+  },
+  "input_pairs": 2500,
+  "valid_pairs": 1335,
+  "region_definition": "base operating point; endpoints may cross region boundaries",
+  "gain_definition": "(step output - base output) / signed delta MV",
+  "zero_policy": "exact sign, no near-zero filtering; zeros separately identified and not treated as a directional match",
+  "step_magnitudes": {
+    "air2_SP": 22.24311225638926,
+    "HEATER2_output_T_SP": 10.70800806361464
+  },
+  "recomputed_ANN_inference": false
+}

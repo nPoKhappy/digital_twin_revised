@@ -1,0 +1,17 @@
+comparison,region,mv,target,planned_pairs,valid_pairs,matches,mismatches,agreement_percent,valid_pair_percent,cross_region_valid_pairs,aspen_zero,ann_zero
+finite_step,core,air2_SP,B35_H2S,625,456,452,4,99.12280702,72.96000000,59,0,0
+ann_local_gradient,core,air2_SP,B35_H2S,625,456,446,10,97.80701754,72.96000000,59,0,0
+finite_step,core,HEATER2_output_T_SP,B35_H2S,625,420,396,24,94.28571429,67.20000000,39,0,0
+ann_local_gradient,core,HEATER2_output_T_SP,B35_H2S,625,420,390,30,92.85714286,67.20000000,39,0,0
+finite_step,core,air2_SP,B35_SO2,625,456,456,0,100.00000000,72.96000000,59,0,0
+ann_local_gradient,core,air2_SP,B35_SO2,625,456,456,0,100.00000000,72.96000000,59,0,0
+finite_step,core,HEATER2_output_T_SP,B35_SO2,625,420,401,19,95.47619048,67.20000000,39,0,0
+ann_local_gradient,core,HEATER2_output_T_SP,B35_SO2,625,420,392,28,93.33333333,67.20000000,39,0,0
+finite_step,soft_ood,air2_SP,B35_H2S,625,226,216,10,95.57522124,36.16000000,55,0,0
+ann_local_gradient,soft_ood,air2_SP,B35_H2S,625,226,215,11,95.13274336,36.16000000,55,0,0
+finite_step,soft_ood,HEATER2_output_T_SP,B35_H2S,625,233,218,15,93.56223176,37.28000000,4,0,0
+ann_local_gradient,soft_ood,HEATER2_output_T_SP,B35_H2S,625,233,214,19,91.84549356,37.28000000,4,0,0
+finite_step,soft_ood,air2_SP,B35_SO2,625,226,226,0,100.00000000,36.16000000,55,0,0
+ann_local_gradient,soft_ood,air2_SP,B35_SO2,625,226,226,0,100.00000000,36.16000000,55,0,0
+finite_step,soft_ood,HEATER2_output_T_SP,B35_SO2,625,233,221,12,94.84978541,37.28000000,4,0,0
+ann_local_gradient,soft_ood,HEATER2_output_T_SP,B35_SO2,625,233,220,13,94.42060086,37.28000000,4,0,0

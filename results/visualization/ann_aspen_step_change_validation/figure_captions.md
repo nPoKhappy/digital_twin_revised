@@ -1,0 +1,9 @@
+# Figure captions and scope
+
+**Finite-step direction.** Direction agreement between Aspen and the ANN over paired steady-state operating points. For both, gain is (step output − base output) / signed MV step. The two panels classify operating regions by the **baseline** point; some stepped endpoints cross a region boundary. Air2 step magnitude is 22.2431 and T2 step magnitude is 10.7080 °C, with both signs represented. Percentages use valid completed Aspen pairs only. Exact sign is used without a near-zero exclusion; all plotted Aspen and ANN gains are nonzero. Full match and denominator counts, planned-pair coverage, and cross-region counts are in `direction_agreement_by_pair.csv`. No error bars are shown.
+
+**ANN local-gradient direction.** Direction agreement between the ANN gradient at the baseline point and Aspen finite-step gain, calculated from the same valid pairs. This is not a comparison against an Aspen infinitesimal derivative. Exact sign is used without the ANN gain threshold used by other KCI analyses. All ANN gradients and Aspen finite-step gains in this dataset are nonzero.
+
+The dataset comprises 2,500 planned pairs, of which 1,335 have both endpoints marked Run Completed. Core: 876/1,250; soft-OOD: 459/1,250. Completion varies strongly by sampling stratum; see `coverage_by_stratum.csv`. A completed solver status is not independent confirmation of convergence. This analysis concerns steady-state endpoint responses; it does not validate dynamic trajectories or closed-loop behavior. Percentages describe the observed completed pairs, not an unbiased estimate for all planned conditions.
+
+Source: `results/evaluation/ann_retrain_lhs10_23_large_step_validation/`. Its existing outputs were plotted without rerunning inference. The source protocol records input and ANN/scaler hashes; see `provenance.json` for current comparison.

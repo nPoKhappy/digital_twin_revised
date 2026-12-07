@@ -1,0 +1,10 @@
+region,stratum,total_pairs,completed_pairs,completion_percent
+core,core,1250,876,70.08
+soft_ood,joint_air2_high_t2_high,63,5,7.936507936507936
+soft_ood,joint_air2_high_t2_low,62,5,8.064516129032258
+soft_ood,joint_air2_low_t2_high,62,4,6.451612903225806
+soft_ood,joint_air2_low_t2_low,63,14,22.22222222222222
+soft_ood,single_air2_high,250,201,80.4
+soft_ood,single_air2_low,250,176,70.4
+soft_ood,single_t2_high,250,25,10.0
+soft_ood,single_t2_low,250,29,11.6
